@@ -154,58 +154,5 @@
         </div>
       </div>
     </div>
-
-    <!-- Gallery Section -->
-    <div class="mt-20">
-      <h3 class="text-3xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-8 animate-fadeIn" style="animation-delay: 1400ms">Gallery</h3>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-        <div *ngFor="let item of galleryItems; let i = index" 
-             class="group relative overflow-hidden rounded-lg shadow-lg transform transition duration-300 hover:scale-105 cursor-pointer animate-fadeIn"
-             [style.animation-delay]="(i * 100 + 1600) + 'ms'"
-             (click)="openImage(item)">
-          <img [src]="item.image" 
-               [alt]="item.title" 
-               class="w-full h-64 object-cover">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <div class="absolute bottom-0 left-0 right-0 p-6">
-              <span class="text-sm text-[#57B4BA] mb-2 block">{{item.category}}</span>
-              <h4 class="text-xl font-bold text-[#015551] mb-2">{{item.title}}</h4>
-              <p class="text-[#015551]/80 text-sm">{{item.description}}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Image Modal -->
-    <div *ngIf="selectedImage" 
-         class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
-         (click)="closeImage()">
-      <div class="relative max-w-7xl w-full">
-        <!-- Close Button -->
-        <button class="absolute top-4 right-4 text-white hover:text-gray-300 z-10"
-                (click)="closeImage()">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-
-        <!-- Image Container -->
-        <div class="relative aspect-video">
-          <img [src]="selectedImage.image" 
-               [alt]="selectedImage.title"
-               class="w-full h-full object-contain">
-        </div>
-
-        <!-- Image Info -->
-        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent">
-          <h3 class="text-2xl font-bold text-white mb-2">{{selectedImage.title}}</h3>
-          <span class="text-[#57B4BA] text-sm mb-2 block">{{selectedImage.category}}</span>
-          <p class="text-gray-300">{{selectedImage.description}}</p>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
-  
-  

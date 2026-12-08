@@ -20,13 +20,6 @@ interface TechnicalProject {
   image: string;
 }
 
-interface GalleryItem {
-  title: string;
-  category: string;
-  image: string;
-  description: string;
-}
-
 @Component({
   selector: 'app-portfolio',
   standalone: true,
@@ -200,73 +193,4 @@ export class PortfolioComponent {
     //   image: 'https://picsum.photos/id/130/800/600'
     }
   ];
-
-  galleryItems: GalleryItem[] = [
-    {
-      title: 'Digital Art 1',
-      category: 'Digital',
-      image: 'assets/gallery/1.png',
-      description: ''
-    },
-    {
-      title: 'Digital Art 2',
-      category: 'Digital',
-      image: 'assets/gallery/2.png',
-      description: ''
-    },
-    {
-      title: 'Digital Art 3',
-      category: 'Digital',
-      image: 'assets/gallery/3.png',
-      description: ''
-    },
-    {
-      title: 'Digital Art 4',
-      category: 'Digital',
-      image: 'assets/gallery/4.jpg',
-      description: ''
-    },
-    {
-      title: 'Digital Art 5',
-      category: 'Digital',
-      image: 'assets/gallery/5.png',
-      description: ''
-    },
-    {
-      title: 'Digital Art 6',
-      category: 'Digital',
-      image: 'assets/gallery/6.png',
-      description: ''
-    },
-    {
-      title: 'Digital Art 7',
-      category: 'Digital',
-      image: 'assets/gallery/7.png',
-      description: ''
-    },
-    {
-      title: 'Digital Art 8',
-      category: 'Digital',
-      image: 'assets/gallery/8.png',
-      description: ''
-    },
-    {
-      title: 'Digital Art 9',
-      category: 'Digital',
-      image: 'assets/gallery/9.png',
-      description: ''
-    }
-  ];
-
-  selectedImage: GalleryItem | null = null;
-
-  openImage(image: GalleryItem) {
-    this.selectedImage = image;
-    document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
-  }
-
-  closeImage() {
-    this.selectedImage = null;
-    document.body.style.overflow = 'auto'; // Restore scrolling
-  }
 }

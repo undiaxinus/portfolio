@@ -13,7 +13,7 @@ import { profile } from '../../data/profile';
 export class HeroComponent {
   personalInfo = {
     ...profile,
-    description: profile.summary,
+    description: 'I have experience in IT support, system troubleshooting, and preparing transaction reports. I’ve also worked on web projects and am continuing to build my development skills.',
     profileImage: '../../assets/jamz.jpg'
   };
 }

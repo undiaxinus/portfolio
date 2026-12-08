@@ -74,9 +74,13 @@
              class="group bg-white dark:bg-[#015551] rounded-2xl border border-[#D8E0D8] dark:border-[#38524C] shadow-sm overflow-hidden
                     transform transition-all duration-500 hover:shadow-lg animate-fadeIn"
              [style.animation-delay]="(i * 150 + 800) + 'ms'">
-          <div class="relative overflow-hidden h-56 confidential-image-container">
-            <img [src]="project.image" [alt]="project.name" 
-                 class="w-full h-full object-cover transform transition duration-700 group-hover:scale-110">
+          <div class="relative overflow-hidden h-56"
+               [class.confidential-image-container]="project.image !== 'assets/photos/rbgi.png'"
+               [style.background-color]="project.image === 'assets/photos/rbgi.png' ? '#F1F3EF' : null">
+            <img [src]="project.image" [alt]="project.name"
+                 [style.object-fit]="project.image === 'assets/photos/rbgi.png' ? 'contain' : 'cover'"
+                 [style.padding]="project.image === 'assets/photos/rbgi.png' ? '1rem' : null"
+                 class="w-full h-full transform transition duration-700 group-hover:scale-110">
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
             <div *ngIf="project.isConfidential">
               <div class="confidential-circle"></div>

@@ -1,133 +1,54 @@
-<section class="min-h-screen relative overflow-hidden bg-[#F7F4E1] dark:bg-[#015551]">
-  <!-- Background Elements -->
-  <div class="absolute inset-0 overflow-hidden">
-    <!-- Animated Gradient Circles -->
-    <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-[#57B4BA]/20 dark:bg-[#57B4BA]/30 rounded-full filter blur-3xl animate-pulse"></div>
-    <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#FE4F2D]/10 dark:bg-[#FE4F2D]/20 rounded-full filter blur-3xl animate-pulse delay-1000"></div>
-    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#57B4BA]/10 dark:bg-[#57B4BA]/20 rounded-full filter blur-3xl animate-pulse delay-500"></div>
-  </div>
-
-  <!-- Content -->
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8 mt-20 mb-10 relative z-10">
-    <div class="min-h-screen flex items-center">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center w-full">
-        <!-- Text Content -->
-        <div class="lg:col-span-7 space-y-10">
-          <div class="space-y-6">
-            <div class="inline-block animate-fadeIn" style="animation-delay: 200ms">
-              <span class="px-4 py-2 rounded-full bg-[#57B4BA]/20 text-[#015551] dark:bg-[#57B4BA]/30 dark:text-[#FDFBEE] text-sm font-medium">
-                Welcome to my portfolio
-              </span>
-            </div>
-            <h1 class="text-5xl md:text-7xl font-bold text-[#015551] dark:text-[#FDFBEE] leading-tight animate-fadeIn" style="animation-delay: 400ms">
-              Hi, I'm <span class="bg-gradient-to-r from-[#FE4F2D] to-[#FE4F2D]/80 text-transparent bg-clip-text">{{personalInfo.name}}</span>
-            </h1>
-            <h2 class="text-2xl md:text-4xl font-semibold text-[#57B4BA] dark:text-[#57B4BA] animate-fadeIn" style="animation-delay: 600ms">
-              {{personalInfo.title}}
-            </h2>
-          </div>
-
-          <p class="text-xl text-[#015551]/80 dark:text-[#FDFBEE]/80 max-w-2xl leading-relaxed animate-fadeIn" style="animation-delay: 800ms">
-            {{personalInfo.description}}
-          </p>
-
-          <!-- Location -->
-          <div class="flex items-center text-[#015551]/70 dark:text-[#FDFBEE]/70 bg-white/50 dark:bg-[#015551]/60 rounded-full px-4 py-2 w-fit shadow-sm backdrop-blur-sm animate-fadeIn hover:scale-105 transition-transform duration-300" style="animation-delay: 1000ms">
-            <svg class="w-5 h-5 mr-2 text-[#FE4F2D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-            <span>{{personalInfo.location}}</span>
-          </div>
-
-          <!-- CTA Buttons -->
-          <div class="flex flex-wrap gap-6 animate-fadeIn" style="animation-delay: 1200ms">
-            <a routerLink="/contact" 
-               class="px-8 py-4 bg-[#FE4F2D] text-[#FDFBEE] font-semibold rounded-xl 
-                      transform transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-[#FE4F2D]/20
-                      flex items-center gap-2">
-              <span>Get in Touch</span>
-              <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-              </svg>
-            </a>
-            <a routerLink="/portfolio"
-               class="px-8 py-4 bg-[#57B4BA]/10 text-[#015551] dark:bg-[#57B4BA]/30 dark:text-[#FDFBEE] font-semibold rounded-xl 
-                      border border-[#57B4BA]/20 dark:border-[#57B4BA]/50
-                      transform transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-[#57B4BA]/20
-                      flex items-center gap-2 backdrop-blur-sm">
-              <span>View Projects</span>
-              <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-              </svg>
-            </a>
-          </div>
-
-          <!-- Tech Stack -->
-          <div class="space-y-4 animate-fadeIn" style="animation-delay: 1400ms">
-            <p class="text-sm font-medium text-[#015551]/70 dark:text-[#FDFBEE]/80">Tools &amp; Technologies I’m Familiar With</p>
-            <div class="flex flex-wrap gap-3">
-              <div *ngFor="let tech of ['Angular', 'TypeScript', 'PHP', 'SQL', 'Supabase', 'Git']; let i = index"
-                   class="px-5 py-2.5 bg-white/50 dark:bg-[#015551]/60 rounded-xl shadow-sm border border-[#57B4BA]/20 dark:border-[#57B4BA]/40
-                          text-[#015551] dark:text-[#FDFBEE] text-sm font-medium
-                          transform transition duration-300 hover:scale-105 hover:shadow-md backdrop-blur-sm
-                          flex items-center gap-2 animate-fadeIn"
-                   [style.animation-delay]="(1600 + i * 50) + 'ms'">
-                <span class="w-2 h-2 rounded-full bg-[#FE4F2D]"></span>
-                {{tech}}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Image -->
-        <div class="lg:col-span-5 relative lg:-mt-80">
-          <!-- Profile Image Container -->
-          <div class="relative w-full aspect-square max-w-md mx-auto">
-            <!-- Background Elements -->
-            <div class="absolute inset-0 bg-gradient-to-r from-[#FE4F2D] to-[#FE4F2D]/80 rounded-2xl 
-                        rotate-6 transform transition-transform duration-500 hover:rotate-12"></div>
-            <!-- Image -->
-            <div class="relative bg-[#F7F4E1] dark:bg-[#01423F] rounded-2xl p-3 transform -rotate-6 transition-transform duration-500 hover:rotate-0">
-              <img [src]="personalInfo.profileImage" 
-                   [alt]="personalInfo.name"
-                   class="w-full h-full object-cover rounded-xl shadow-lg">
-            </div>
-          </div>
-
-          <!-- Floating Elements -->
-          <div class="absolute -top-6 -right-6 w-24 h-24 bg-[#57B4BA]/30 backdrop-blur-xl rounded-xl rotate-12 animate-float"></div>
-          <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-[#FE4F2D]/20 backdrop-blur-xl rounded-full animate-float-delayed"></div>
+<div class="home">
+  <div class="shell">
+    <section class="hero" aria-labelledby="home-name">
+      <div class="intro">
+        <p class="eyebrow"><span></span>{{ personalInfo.location }}</p>
+        <h1 id="home-name">{{ personalInfo.name }}</h1>
+        <p class="role">{{ personalInfo.title }}</p>
+        <p class="lead">{{ personalInfo.description }}</p>
+        <div class="actions">
+          <a routerLink="/portfolio" class="action primary">View projects <span aria-hidden="true">↗</span></a>
+          <a routerLink="/resume" class="action secondary">View résumé</a>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<section aria-labelledby="featured-capstone" class="bg-[#F7F4E1] px-4 pb-20 pt-6 dark:bg-[#015551] sm:px-6 lg:px-8">
-  <div class="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-[#57B4BA]/30 bg-white shadow-sm dark:bg-[#01423F] md:grid md:grid-cols-2 md:items-center">
-    <img src="assets/photos/jeepfinder.webp"
-         alt="Jeep Finder project artwork showing the interface on a laptop and phone"
-         loading="lazy" decoding="async"
-         class="block h-auto w-full">
-    <div class="p-6 sm:p-10">
-      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-[#015551] dark:text-[#FDFBEE]">Featured Capstone</p>
-      <h2 id="featured-capstone" class="mb-4 text-2xl font-bold leading-tight text-[#015551] dark:text-[#FDFBEE] sm:text-3xl">
-        Real-Time Jeepney Locator &amp; Passenger Monitoring System
-      </h2>
-      <p class="mb-5 leading-relaxed text-[#015551]/85 dark:text-[#FDFBEE]/90">
-        I worked on this capstone, which uses GPS to track jeepney locations in real time and helps monitor passenger activity.
-      </p>
-      <p class="mb-6 inline-flex rounded-full bg-[#57B4BA]/20 px-3 py-1 text-sm font-semibold text-[#015551] dark:text-[#FDFBEE]">
-        Best in Capstone Project
-      </p>
+      <figure class="portrait">
+        <img src="assets/jamz.jpg" [alt]="personalInfo.name" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="featured" aria-labelledby="featured-capstone">
+      <div class="section-heading">
+        <p class="eyebrow">Selected work</p>
+        <a routerLink="/portfolio">All projects <span aria-hidden="true">↗</span></a>
+      </div>
+      <article class="project">
+        <div class="project-art">
+          <img src="assets/photos/jeepfinder.webp" alt="Jeep Finder project artwork on a laptop and phone" loading="lazy" decoding="async">
+        </div>
+        <div class="project-copy">
+          <p class="eyebrow">Featured Capstone</p>
+          <h2 id="featured-capstone">Real-Time Jeepney Locator &amp; Passenger Monitoring System</h2>
+          <p>I worked on this capstone, which uses GPS to track jeepney locations in real time and helps monitor passenger activity.</p>
+          <span class="award">Best in Capstone Project</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="skills" aria-labelledby="home-skills">
       <div>
-        <a routerLink="/portfolio" class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#015551] px-4 py-2 font-semibold text-white transition-colors hover:bg-[#01423F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FE4F2D] dark:bg-[#FDFBEE] dark:text-[#015551] dark:hover:bg-white">
-          Explore my projects <span aria-hidden="true">→</span>
-        </a>
+        <p class="eyebrow">Technical familiarity</p>
+        <h2 id="home-skills">Tools I’ve worked with</h2>
+        <p>Technologies I’m familiar with.</p>
       </div>
-    </div>
+      <ul aria-label="Technologies I’m familiar with">
+        <li *ngFor="let tool of familiarTools">{{ tool }}</li>
+      </ul>
+    </section>
+
+    <footer class="home-footer">
+      <span>{{ personalInfo.name }}</span>
+      <a routerLink="/contact">Get in touch <span aria-hidden="true">↗</span></a>
+    </footer>
   </div>
-</section>
+</div>

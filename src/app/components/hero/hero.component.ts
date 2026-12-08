@@ -11,9 +11,10 @@ import { profile } from '../../data/profile';
   styleUrl: './hero.component.css'
 })
 export class HeroComponent {
+  readonly familiarTools = ['Angular', 'TypeScript', 'PHP', 'SQL', 'Supabase', 'Git'];
+
   personalInfo = {
     ...profile,
-    description: 'I have experience in IT support, system troubleshooting, and preparing transaction reports. I’ve also worked on web projects and am continuing to build my development skills.',
-    profileImage: '../../assets/jamz.jpg'
+    description: 'I have experience in IT support, system troubleshooting, and preparing transaction reports. I’ve also worked on web projects and am continuing to build my development skills.'
   };
 }

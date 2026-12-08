@@ -47,7 +47,7 @@ export const experiences = [
   },
   {
     period: 'October 2024 - June 2025',
-    position: 'Full-Stack Intern',
+    position: 'Software Engineer',
     company: 'Quanby Solutions, Inc.',
     image: 'assets/qb.jpg',
     responsibilities: [

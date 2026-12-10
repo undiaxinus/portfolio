@@ -7,9 +7,9 @@
     </header>
 
     <nav class="project-jump" aria-label="Project categories">
-      <a href="#web-work">Web &amp; apps</a>
-      <a href="#bank-work">Bank systems</a>
-      <a href="#hardware-work">IoT &amp; hardware</a>
+      <a href="/portfolio#web-work" (click)="jumpToCategory($event, webWork)">Web &amp; apps</a>
+      <a href="/portfolio#bank-work" (click)="jumpToCategory($event, bankWork)">Bank systems</a>
+      <a href="/portfolio#hardware-work" (click)="jumpToCategory($event, hardwareWork)">IoT &amp; hardware</a>
     </nav>
 
     <article *ngIf="featuredProject as project" class="featured clean-card" aria-labelledby="featured-project">
@@ -27,7 +27,7 @@
       </div>
     </article>
 
-    <section id="web-work" class="project-group" aria-labelledby="web-work-title">
+    <section #webWork id="web-work" tabindex="-1" class="project-group" aria-labelledby="web-work-title">
       <header class="group-heading">
         <div>
           <h2 id="web-work-title">Web &amp; apps</h2>
@@ -41,7 +41,7 @@
       </div>
     </section>
 
-    <section id="bank-work" class="project-group" aria-labelledby="bank-work-title">
+    <section #bankWork id="bank-work" tabindex="-1" class="project-group" aria-labelledby="bank-work-title">
       <header class="group-heading">
         <div>
           <h2 id="bank-work-title">Rural Bank systems</h2>
@@ -55,7 +55,7 @@
       </div>
     </section>
 
-    <section id="hardware-work" class="project-group" aria-labelledby="hardware-work-title">
+    <section #hardwareWork id="hardware-work" tabindex="-1" class="project-group" aria-labelledby="hardware-work-title">
       <header class="group-heading">
         <div>
           <h2 id="hardware-work-title">IoT &amp; hardware</h2>

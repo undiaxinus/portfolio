@@ -27,8 +27,8 @@ describe('PortfolioComponent', () => {
     expect(capstone?.textContent).toContain('Jeepney Locator');
     expect(page.querySelector('.featured')?.textContent).toContain('Best in Capstone Project');
     expect(Array.from(page.querySelectorAll('.project-jump a')).map(a => a.getAttribute('href')))
-      .toEqual(['#web-work', '#bank-work', '#hardware-work']);
-    expect(page.querySelector('#web-work')?.textContent).not.toContain('Jeepney Locator');
+      .toEqual(['/portfolio#web-work', '/portfolio#bank-work', '/portfolio#hardware-work']);
+    expect(page.querySelector('/portfolio#web-work')?.textContent).not.toContain('Jeepney Locator');
   });
 
   it('shows a neutral placeholder and no demo link for confidential work', () => {

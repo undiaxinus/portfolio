@@ -199,6 +199,13 @@ export class PortfolioComponent {
   readonly featuredProject = this.webProjects.find(project => project.isFeatured);
   readonly websiteProjects = this.webProjects.filter(project => !project.isFeatured);
 
+  jumpToCategory(event: MouseEvent, section: HTMLElement): void {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    section.focus({ preventScroll: true });
+    section.scrollIntoView({ block: 'start' });
+  }
+
   hasPublicDemo(project: WebProject): boolean {
     return !!project.demo && !project.isConfidential && !project.isArchived && !project.isInternal;
   }

@@ -1,6 +1,5 @@
 :host {
   display: block;
-  --paper: #f8f7f0;
   --surface: #fffefa;
   --ink: #152b27;
   --muted: #405652;
@@ -11,7 +10,6 @@
   --button-ink: #fffefa;
 }
 :host-context(.dark) {
-  --paper: #0e2421;
   --surface: #16332f;
   --ink: #f4f1e8;
   --muted: #c2d2c9;
@@ -21,7 +19,7 @@
   --button: #c6e6d3;
   --button-ink: #12332b;
 }
-.home { background: var(--paper); color: var(--ink); }
+.home { color: var(--ink); }
 .shell { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
 .hero {
   display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,.7fr);

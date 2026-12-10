@@ -4,10 +4,22 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --portfolio-page-background: #f8f7f0;
+  }
+
+  :root.dark {
+    --portfolio-page-background: #0e2421;
+  }
+
   html, body {
-    @apply bg-[#F7F4E1] dark:bg-[#015551];
+    background-color: var(--portfolio-page-background);
     min-height: 100vh;
   }
+}
+
+.page-canvas {
+  background-color: var(--portfolio-page-background);
 }
 
 @keyframes fadeIn {

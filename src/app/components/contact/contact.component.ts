@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { profile } from '../../data/profile';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -11,12 +11,17 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css'
 })
-export class ContactComponent implements OnInit {
+export class ContactComponent {
   contactForm: FormGroup;
   isSubmitting = false;
   submitSuccess = false;
   submitError = false;
-  contactInfo: any;
+  contactInfo: {
+    email: string;
+    phone: string;
+    location: string;
+    socialMedia: Array<{ name: string; url: string; icon: SafeHtml }>;
+  };
 
   constructor(private fb: FormBuilder, private sanitizer: DomSanitizer) {
     this.contactForm = this.fb.group({
@@ -62,39 +67,39 @@ export class ContactComponent implements OnInit {
     };
   }
 
-  ngOnInit(): void {}
+  fieldInvalid(name: string): boolean {
+    const field = this.contactForm.get(name);
+    return !!field?.invalid && field.touched;
+  }
 
-  onSubmit() {
-    if (this.contactForm.valid) {
-      this.isSubmitting = true;
-      const formData = this.contactForm.value;
-      
-      // Debug log to check form data
-      console.log('Form Data:', formData);
-      
-      // Create Gmail compose URL with form data
-      const subject = encodeURIComponent(formData.subject || 'Contact Form Submission');
-      const body = encodeURIComponent(
-        `Name: ${formData.name}\n\nMessage:\n${formData.message}`
-      );
-      
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(this.contactInfo.email)}&subject=${subject}&body=${body}`;
-      
-      // Debug log to check URL
-      console.log('Gmail URL:', gmailUrl);
-      
-      // Open Gmail compose window
-      window.open(gmailUrl, '_blank');
-      
-      // Reset form
-      this.contactForm.reset();
-      this.isSubmitting = false;
-      this.submitSuccess = true;
-      
-      // Reset success message after 5 seconds
-      setTimeout(() => {
-        this.submitSuccess = false;
-      }, 5000);
+  onSubmit(): void {
+    this.submitSuccess = false;
+    this.submitError = false;
+
+    if (!this.contactForm.valid) {
+      this.contactForm.markAllAsTouched();
+      return;
     }
+
+    this.isSubmitting = true;
+    const formData = this.contactForm.value;
+    const subject = encodeURIComponent(formData.subject);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\n\nMessage:\n${formData.message}`
+    );
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(this.contactInfo.email)}&subject=${subject}&body=${body}`;
+
+    const draftTab = window.open('about:blank', '_blank');
+    if (!draftTab) {
+      this.isSubmitting = false;
+      this.submitError = true;
+      return;
+    }
+
+    draftTab.opener = null;
+    draftTab.location.href = gmailUrl;
+    this.contactForm.reset();
+    this.isSubmitting = false;
+    this.submitSuccess = true;
   }
 }

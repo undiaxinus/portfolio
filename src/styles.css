@@ -61,3 +61,95 @@
 .animate-progressBar {
   animation: progressBar 1s ease-out forwards;
 }
+
+/* Shared editorial palette for the portfolio's inner pages. */
+:root {
+  --pf-ink: #152b27;
+  --pf-muted: #405652;
+  --pf-accent: #086052;
+  --pf-line: #d8e0d8;
+  --pf-surface: #fffefa;
+  --pf-tint: #e7efe7;
+  --pf-action: #134b40;
+  --pf-action-text: #fffefa;
+}
+
+:root.dark {
+  --pf-ink: #f4f1e8;
+  --pf-muted: #c2d2c9;
+  --pf-accent: #a5dfc4;
+  --pf-line: #38524c;
+  --pf-surface: #16332f;
+  --pf-tint: #24433b;
+  --pf-action: #c6e6d3;
+  --pf-action-text: #12332b;
+}
+
+.portfolio-shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+  color: var(--pf-ink);
+}
+
+.page-intro {
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  padding: 0 0 clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--pf-line);
+}
+
+.page-kicker {
+  color: var(--pf-accent);
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.page-intro h1, .page-intro h2 {
+  margin: .4rem 0 .65rem;
+  color: var(--pf-ink);
+  font: 500 clamp(2.5rem, 6vw, 4.6rem)/1.03 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.05em;
+}
+
+.page-intro p:not(.page-kicker) {
+  max-width: 62ch;
+  color: var(--pf-muted);
+  line-height: 1.65;
+}
+
+.clean-card {
+  border: 1px solid var(--pf-line);
+  background: var(--pf-surface);
+  border-radius: 1rem;
+  color: var(--pf-ink);
+}
+
+.portfolio-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .6rem 1rem;
+  border-radius: .55rem;
+  background: var(--pf-action);
+  color: var(--pf-action-text);
+  font-weight: 700;
+}
+
+.portfolio-button:hover { text-decoration: underline; text-underline-offset: .18em; }
+
+.portfolio-shell :is(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--pf-accent);
+  outline-offset: 3px;
+}
+
+.portfolio-inner {
+  padding-top: clamp(5.75rem, 10vw, 8rem);
+}
+
+.portfolio-inner [id] {
+  scroll-margin-top: 5rem;
+}

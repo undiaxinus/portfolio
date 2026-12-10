@@ -1,162 +1,123 @@
-<section class="pb-20 pt-28 sm:pt-36 bg-[#F8F7F0] dark:bg-[#0E2421]">
-  <div class="mx-auto max-w-[1152px] px-4 sm:px-6 lg:px-8">
-    <div class="mb-10 sm:mb-14">
-      <p class="mb-3 text-xs font-bold uppercase tracking-widest text-[#086052] dark:text-[#A5DFC4]">Portfolio</p>
-      <h1 class="mb-3 font-serif text-4xl tracking-tight text-[#152B27] dark:text-[#F4F1E8] sm:text-6xl">Projects &amp; capstone work</h1>
-      <p class="max-w-xl text-base leading-relaxed text-[#405652] dark:text-[#C2D2C9]">Web projects, school work, and IT projects from my professional experience. Public demos are linked where available.</p>
-    </div>
+<section class="page-canvas portfolio-inner projects-page">
+  <div class="portfolio-shell">
+    <header class="page-intro projects-intro">
+      <p class="page-kicker">Portfolio</p>
+      <h1>Projects &amp; capstone work</h1>
+      <p>Explore my web and mobile apps, internal reporting tools, and hands-on electronics projects.</p>
+    </header>
 
-    <!-- Web Development Projects -->
-    <div class="mb-20">
-      <h3 class="text-3xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-8 animate-fadeIn" style="animation-delay: 200ms">Web Development Projects</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div *ngFor="let project of webProjects; let i = index" 
-             class="group bg-white dark:bg-[#015551] rounded-2xl border border-[#D8E0D8] dark:border-[#38524C] shadow-sm overflow-hidden
-                    transform transition-all duration-500 hover:shadow-lg animate-fadeIn"
-             [style.animation-delay]="(i * 150 + 400) + 'ms'">
-          <div class="relative overflow-hidden h-56 confidential-image-container">
-            <img [src]="project.image" [alt]="project.name" [style.object-fit]="project.imageFit || 'cover'" [style.background-color]="project.imageFit === 'contain' ? '#F7F4E1' : null" 
-                 class="w-full h-full object-cover transform transition duration-700 group-hover:scale-110">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            <div *ngIf="project.isConfidential">
-              <div class="confidential-circle"></div>
-              <div class="confidential-overlay">CONFIDENTIAL</div>
-            </div>
-          </div>
-          <div class="p-5 sm:p-7">
-            <h4 class="text-2xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-3">{{project.name}}</h4>
-            <p class="text-[#015551]/90 dark:text-[#FDFBEE]/90 mb-6 text-lg leading-relaxed">{{project.description}}</p>
-            
-            <!-- Technologies -->
-            <div class="mb-6">
-              <div class="flex flex-wrap gap-3">
-                <span *ngFor="let tech of project.technologies" 
-                      class="px-4 py-2 bg-[#57B4BA]/15 text-[#015551] dark:text-[#57B4BA] rounded-full text-sm font-medium
-                             border border-[#57B4BA]/30 shadow-sm hover:bg-[#57B4BA]/25 transition-colors">
-                  {{tech}}
-                </span>
-              </div>
-            </div>
+    <nav class="project-jump" aria-label="Project categories">
+      <a href="#web-work">Web &amp; apps</a>
+      <a href="#bank-work">Bank systems</a>
+      <a href="#hardware-work">IoT &amp; hardware</a>
+    </nav>
 
-            <!-- Links -->
-            <div class="flex justify-between items-center pt-4 border-t border-[#57B4BA]/20">
-              <ng-container *ngIf="project.demo && !project.isConfidential && !project.isArchived && !project.isInternal; else restrictedAccess">
-                <a [href]="project.demo" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center text-[#FE4F2D] hover:text-[#57B4BA] transition-colors font-medium">
-                  <span>View Live Demo</span>
-                  <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                  </svg>
-                </a>
-              </ng-container>
-              <ng-template #restrictedAccess>
-                <span class="inline-flex items-center text-gray-600 dark:text-gray-400 font-medium">
-                  <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path *ngIf="project.isConfidential" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8V7a4 4 0 00-8 0v4h8z"></path>
-                    <path *ngIf="project.isArchived" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
-                    <path *ngIf="project.isInternal" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
-                  </svg>
-                  <span>{{project.isConfidential ? 'Demo Access Restricted' : 
-                          project.isArchived ? 'Project Archived' : 
-                          project.isInternal ? 'Internal System Only' : 'Live Demo Coming Soon'}}</span>
-                </span>
-              </ng-template>
-            </div>
-          </div>
-        </div>
+    <article *ngIf="featuredProject as project" class="featured clean-card" aria-labelledby="featured-project">
+      <figure class="featured-cover">
+        <img [src]="project.image" alt="Illustrated Jeepney Locator interface showing a map and sample seat availability" width="1340" height="754" fetchpriority="high">
+        <figcaption>Interface mockup · Sample data</figcaption>
+      </figure>
+      <div class="project-copy">
+        <p class="page-kicker">Featured capstone</p>
+        <h2 id="featured-project">{{ project.name }}</h2>
+        <span class="award-label">Best in Capstone Project</span>
+        <p class="description">{{ project.description }}</p>
+        <ng-container *ngTemplateOutlet="techList; context: { $implicit: project.technologies }"></ng-container>
+        <ng-container *ngTemplateOutlet="accessLink; context: { $implicit: project }"></ng-container>
       </div>
-    </div>
+    </article>
 
-    <div class="mb-20">
-      <h3 class="text-3xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-8 animate-fadeIn" style="animation-delay: 650ms">Rural Bank Projects</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div *ngFor="let project of ruralBankProjects; let i = index" 
-             class="group bg-white dark:bg-[#015551] rounded-2xl border border-[#D8E0D8] dark:border-[#38524C] shadow-sm overflow-hidden
-                    transform transition-all duration-500 hover:shadow-lg animate-fadeIn"
-             [style.animation-delay]="(i * 150 + 800) + 'ms'">
-          <div class="relative overflow-hidden h-56"
-               [class.confidential-image-container]="project.image !== 'assets/photos/rbgi.png'"
-               [style.background-color]="project.image === 'assets/photos/rbgi.png' ? '#F1F3EF' : null">
-            <img [src]="project.image" [alt]="project.name"
-                 [style.object-fit]="project.image === 'assets/photos/rbgi.png' ? 'contain' : 'cover'"
-                 [style.padding]="project.image === 'assets/photos/rbgi.png' ? '1rem' : null"
-                 class="w-full h-full transform transition duration-700 group-hover:scale-110">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            <div *ngIf="project.isConfidential">
-              <div class="confidential-circle"></div>
-              <div class="confidential-overlay">CONFIDENTIAL</div>
-            </div>
-          </div>
-          <div class="p-5 sm:p-7">
-            <h4 class="text-2xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-3">{{project.name}}</h4>
-            <p class="text-[#015551]/90 dark:text-[#FDFBEE]/90 mb-6 text-lg leading-relaxed">{{project.description}}</p>
-            
-            <div class="mb-6">
-              <div class="flex flex-wrap gap-3">
-                <span *ngFor="let tech of project.technologies" 
-                      class="px-4 py-2 bg-[#57B4BA]/15 text-[#015551] dark:text-[#57B4BA] rounded-full text-sm font-medium
-                             border border-[#57B4BA]/30 shadow-sm hover:bg-[#57B4BA]/25 transition-colors">
-                  {{tech}}
-                </span>
-              </div>
-            </div>
-
-            <div class="flex justify-between items-center pt-4 border-t border-[#57B4BA]/20">
-              <ng-container *ngIf="!project.isConfidential && !project.isArchived && !project.isInternal; else restrictedAccessRural">
-                <a [href]="project.demo" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center text-[#FE4F2D] hover:text-[#57B4BA] transition-colors font-medium">
-                  <span>View Live Demo</span>
-                  <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                  </svg>
-                </a>
-              </ng-container>
-              <ng-template #restrictedAccessRural>
-                <span class="inline-flex items-center text-gray-600 dark:text-gray-400 font-medium">
-                  <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path *ngIf="project.isConfidential" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8V7a4 4 0 00-8 0v4h8z"></path>
-                    <path *ngIf="project.isArchived" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
-                    <path *ngIf="project.isInternal" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
-                  </svg>
-                  <span>{{project.isConfidential ? 'Demo Access Restricted' : 
-                          project.isArchived ? 'Project Archived' : 
-                          'Internal System Only'}}</span>
-                </span>
-              </ng-template>
-            </div>
-          </div>
+    <section id="web-work" class="project-group" aria-labelledby="web-work-title">
+      <header class="group-heading">
+        <div>
+          <h2 id="web-work-title">Web &amp; apps</h2>
+          <p>Storefronts, applications, and tools for everyday workflows.</p>
         </div>
+      </header>
+      <div class="project-grid">
+        <ng-container *ngFor="let project of websiteProjects">
+          <ng-container *ngTemplateOutlet="webCard; context: { $implicit: project }"></ng-container>
+        </ng-container>
       </div>
-    </div>
+    </section>
 
-    <!-- Technical Projects -->
-    <div>
-      <h3 class="text-3xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-8 animate-fadeIn" style="animation-delay: 800ms">Technical Projects</h3>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div *ngFor="let project of technicalProjects; let i = index" 
-             class="group bg-white dark:bg-[#015551] rounded-2xl border border-[#D8E0D8] dark:border-[#38524C] shadow-sm overflow-hidden
-                    transform transition-all duration-500 hover:shadow-lg animate-fadeIn"
-             [style.animation-delay]="(i * 150 + 1000) + 'ms'">
-          <div class="relative overflow-hidden h-56">
-            <img [src]="project.image" [alt]="project.title" 
-                 class="w-full h-full object-cover transform transition duration-700 group-hover:scale-110">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-          </div>
-          <div class="p-5 sm:p-7">
-            <h4 class="text-2xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-3">{{project.title}}</h4>
-            <p class="text-[#015551]/90 dark:text-[#FDFBEE]/90 mb-6 text-lg leading-relaxed">{{project.description}}</p>
-            
-            <!-- Technologies -->
-            <div class="flex flex-wrap gap-3">
-              <span *ngFor="let tech of project.technologies" 
-                    class="px-4 py-2 bg-[#57B4BA]/15 text-[#015551] dark:text-[#57B4BA] rounded-full text-sm font-medium
-                           border border-[#57B4BA]/30 shadow-sm hover:bg-[#57B4BA]/25 transition-colors">
-                {{tech}}
-              </span>
-            </div>
-          </div>
+    <section id="bank-work" class="project-group" aria-labelledby="bank-work-title">
+      <header class="group-heading">
+        <div>
+          <h2 id="bank-work-title">Rural Bank systems</h2>
+          <p>Internal work on reporting, reliability, and transaction workflows.</p>
         </div>
+      </header>
+      <div class="project-grid">
+        <ng-container *ngFor="let project of ruralBankProjects">
+          <ng-container *ngTemplateOutlet="webCard; context: { $implicit: project }"></ng-container>
+        </ng-container>
       </div>
-    </div>
+    </section>
+
+    <section id="hardware-work" class="project-group" aria-labelledby="hardware-work-title">
+      <header class="group-heading">
+        <div>
+          <h2 id="hardware-work-title">IoT &amp; hardware</h2>
+          <p>Devices that connect sensors and real-world data.</p>
+        </div>
+      </header>
+      <div class="project-grid">
+        <article *ngFor="let project of technicalProjects" class="project-card clean-card">
+          <div class="project-media">
+            <img [src]="project.image" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="project-copy">
+            <h3>{{ project.title }}</h3>
+            <p class="description">{{ project.description }}</p>
+            <ng-container *ngTemplateOutlet="techList; context: { $implicit: project.technologies }"></ng-container>
+          </div>
+        </article>
+      </div>
+    </section>
   </div>
 </section>
+
+<ng-template #webCard let-project>
+  <article class="project-card clean-card">
+    <div class="project-media" [class.bank-mark]="project.image === 'assets/photos/rbgi.png'">
+      <img *ngIf="!project.isConfidential; else protectedImage" [src]="project.image" alt=""
+           [style.object-fit]="project.imageFit || (project.image === 'assets/photos/rbgi.png' ? 'contain' : 'cover')"
+           loading="lazy" decoding="async">
+      <ng-template #protectedImage>
+        <div class="protected-image" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+            <rect x="5" y="10" width="14" height="11" rx="2" />
+          </svg>
+          <span>Confidential project</span>
+        </div>
+      </ng-template>
+    </div>
+    <div class="project-copy">
+      <h3>{{ project.name }}</h3>
+      <p class="description">{{ project.description }}</p>
+      <ng-container *ngTemplateOutlet="techList; context: { $implicit: project.technologies }"></ng-container>
+      <ng-container *ngTemplateOutlet="accessLink; context: { $implicit: project }"></ng-container>
+    </div>
+  </article>
+</ng-template>
+
+<ng-template #techList let-technologies>
+  <ul class="tech-list" aria-label="Technologies">
+    <li *ngFor="let tech of technologies">{{ tech }}</li>
+  </ul>
+</ng-template>
+
+<ng-template #accessLink let-project>
+  <div class="project-access">
+    <a *ngIf="hasPublicDemo(project); else unavailable" [href]="project.demo"
+       target="_blank" rel="noopener noreferrer"
+       [attr.aria-label]="'View live demo: ' + project.name + ' (opens in a new tab)'">
+      View live demo <span aria-hidden="true">→</span>
+    </a>
+    <ng-template #unavailable>
+      <span class="project-status">{{ projectStatus(project) }}</span>
+    </ng-template>
+  </div>
+</ng-template>

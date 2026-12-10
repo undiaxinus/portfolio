@@ -11,6 +11,7 @@ interface WebProject {
   isArchived?: boolean;
   isInternal?: boolean;
   imageFit?: 'contain' | 'cover';
+  isFeatured?: boolean;
 }
 
 interface TechnicalProject {
@@ -54,9 +55,10 @@ export class PortfolioComponent {
     },
     {
       name: 'Real-Time Jeepney Locator & Passenger Monitoring System',
-      description: 'Capstone project using PHP, JavaScript, C++, GPS/IoT components, and real-time data for jeepney location tracking and passenger monitoring. Recognized as Best in Capstone Project.',
+      description: 'Capstone project using PHP, JavaScript, C++, GPS/IoT components, and real-time data for jeepney location tracking and passenger monitoring.',
       technologies: ['PHP', 'JavaScript', 'C++', 'GPS', 'IoT', 'Real-Time Data'],
-      image: 'assets/photos/jeepfinder.png',
+      image: 'assets/photos/sabat-mo-interface.webp',
+      isFeatured: true,
       demo: 'https://peachpuff-donkey-807602.hostingersite.com'
     },
     {
@@ -193,4 +195,19 @@ export class PortfolioComponent {
     //   image: 'https://picsum.photos/id/130/800/600'
     }
   ];
+
+  readonly featuredProject = this.webProjects.find(project => project.isFeatured);
+  readonly websiteProjects = this.webProjects.filter(project => !project.isFeatured);
+
+  hasPublicDemo(project: WebProject): boolean {
+    return !!project.demo && !project.isConfidential && !project.isArchived && !project.isInternal;
+  }
+
+  projectStatus(project: WebProject): string {
+    if (project.isConfidential) return 'Confidential · demo restricted';
+    if (project.isArchived) return 'Archived · no public demo';
+    if (project.isInternal) return 'Internal system · no public demo';
+    return 'No public demo';
+  }
+
 }

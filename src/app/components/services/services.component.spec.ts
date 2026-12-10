@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { ServicesComponent } from './services.component';
 
@@ -8,13 +9,20 @@ describe('ServicesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ServicesComponent]
+      imports: [ServicesComponent],
+      providers: [provideRouter([])]
     })
     .compileComponents();
-    
+
     fixture = TestBed.createComponent(ServicesComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  it('shows the existing services and contact link', () => {
+    const page: HTMLElement = fixture.nativeElement;
+    expect(page.querySelectorAll('.service-card').length).toBe(4);
+    expect(page.querySelector('a[href="/contact"]')?.textContent).toContain('Get in touch');
   });
 
   it('should create', () => {

@@ -1,0 +1,4 @@
+.about-portrait { padding: .5rem; max-width: 25rem; }
+.about-portrait img { border-radius: .7rem; aspect-ratio: 4 / 4.3; object-position: center 40%; }
+.about-section-title { color: var(--pf-ink); font: 500 clamp(1.7rem, 4vw, 2.5rem)/1.12 Georgia, serif; letter-spacing: -.035em; }
+@media (max-width: 639px) { .about-portrait img { aspect-ratio: 4 / 3; } }

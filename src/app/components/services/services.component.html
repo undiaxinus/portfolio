@@ -1,44 +1,38 @@
-<section class="py-20 page-canvas">
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Header -->
-    <div class="text-center mb-16 animate-fadeIn">
-      <h2 class="text-4xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-4">My Services</h2>
-      <div class="w-24 h-1 bg-gradient-to-r from-[#57B4BA] to-[#FE4F2D] mx-auto animate-scaleIn"></div>
-    </div>
+<main class="page-canvas portfolio-inner services-page">
+  <div class="portfolio-shell">
+    <header class="page-intro">
+      <p class="page-kicker">What I do</p>
+      <h1>Services</h1>
+      <p>Web applications, databases, and Arduino projects.</p>
+    </header>
 
-    <!-- Services Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-      <div *ngFor="let service of services; let i = index" 
-           class="group bg-white/50 dark:bg-[#015551]/50 backdrop-blur-sm rounded-xl p-6
-                  transform transition-all duration-300 hover:scale-105 hover:shadow-xl
-                  border border-[#57B4BA]/10 hover:border-[#57B4BA]/30 animate-fadeIn"
-           [style.animation-delay]="(i * 200 + 300) + 'ms'">
-        <!-- Icon -->
-        <div class="w-16 h-16 mb-6 text-[#FE4F2D] group-hover:text-[#57B4BA] transition-colors animate-scaleIn"
-             [style.animation-delay]="(i * 200 + 500) + 'ms'"
-             [innerHTML]="service.icon">
-        </div>
-
-        <!-- Content -->
-        <h3 class="text-xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-4">{{service.title}}</h3>
-        <p class="text-[#015551]/80 dark:text-[#FDFBEE]/80 mb-6">{{service.description}}</p>
-
-        <!-- Features -->
-        <ul class="space-y-3">
-          <li *ngFor="let feature of service.features" 
-              class="flex items-center text-[#015551]/70 dark:text-[#FDFBEE]/70">
-            <svg class="w-5 h-5 mr-2 text-[#57B4BA]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+    <div class="services-grid">
+      <article *ngFor="let service of services; let i = index"
+               class="clean-card service-card"
+               [attr.aria-labelledby]="'service-title-' + i">
+        <div class="service-top" aria-hidden="true">
+          <span class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path [attr.d]="service.iconPath"></path>
             </svg>
-            {{feature}}
-          </li>
+          </span>
+          <span class="service-number">0{{ i + 1 }}</span>
+        </div>
+        <h2 [id]="'service-title-' + i">{{ service.title }}</h2>
+        <p>{{ service.description }}</p>
+        <ul class="service-features" aria-label="Areas of work">
+          <li *ngFor="let feature of service.features">{{ feature }}</li>
         </ul>
-
-        <!-- Hover Decoration -->
-        <div class="absolute -z-10 inset-0 bg-gradient-to-br from-[#57B4BA]/5 to-[#FE4F2D]/5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
-      </div>
+      </article>
     </div>
+
+    <section class="services-next" aria-labelledby="services-next-title">
+      <div>
+        <h2 id="services-next-title">Have a project in mind?</h2>
+        <p>Tell me what you’re working on and where you need help.</p>
+      </div>
+      <a routerLink="/contact">Get in touch <span aria-hidden="true">→</span></a>
+    </section>
   </div>
-</section>
-  
-  
+</main>

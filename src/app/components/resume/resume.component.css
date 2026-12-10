@@ -1,0 +1,6 @@
+.resume-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; }
+.resume-sheet { padding: clamp(1rem, 4vw, 2.75rem); overflow-wrap: anywhere; }
+.resume-summary { border-bottom: 1px solid var(--pf-line); padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
+.resume-name { font: 500 clamp(1.9rem, 4vw, 3.3rem)/1.08 Georgia, serif; letter-spacing: -.04em; margin-bottom: .35rem; }
+.resume-role { color: var(--pf-accent); font-weight: 650; }
+.resume-entry { padding: clamp(.85rem, 2vw, 1.35rem); border: 1px solid var(--pf-line); background: var(--portfolio-page-background); border-radius: .7rem; }

@@ -1,142 +1,78 @@
-<section class="pt-20 pb-8 page-canvas">
-  <div class="container mx-auto px-6">
-    <!-- Header -->
-    <div class="text-center mb-16 animate-fadeIn">
-      <h2 class="text-4xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-4">Get in Touch</h2>
-      <div class="w-24 h-1 bg-gradient-to-r from-[#57B4BA] to-[#FE4F2D] mx-auto animate-scaleIn"></div>
-      <p class="mt-4 text-lg text-[#015551]/80 dark:text-[#FDFBEE]/80 animate-fadeIn" style="animation-delay: 200ms">
-        Let's discuss your project and bring your ideas to life
-      </p>
-    </div>
+<main class="page-canvas portfolio-inner contact-page" aria-labelledby="contact-title">
+  <div class="portfolio-shell">
+    <header class="page-intro">
+      <p class="page-kicker">Contact</p>
+      <h1 id="contact-title">Let’s get in touch.</h1>
+      <p>Have a role, project, or question in mind? Email me directly or start a message below.</p>
+    </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <!-- Contact Information -->
-      <div class="bg-white/70 dark:bg-[#015551]/80 rounded-lg shadow-lg p-8 backdrop-blur-sm border border-[#57B4BA]/10 animate-fadeIn" style="animation-delay: 400ms">
-        <h3 class="text-2xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-6">Contact Information</h3>
-        
-        <!-- Contact Details -->
-        <div class="space-y-6">
-          <!-- Email -->
-          <div class="flex items-center animate-fadeIn" style="animation-delay: 600ms">
-            <div class="w-12 h-12 bg-[#57B4BA]/10 dark:bg-[#57B4BA]/30 rounded-lg flex items-center justify-center mr-4 animate-scaleIn" style="animation-delay: 700ms">
-              <svg class="w-6 h-6 text-[#57B4BA] dark:text-[#57B4BA]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-              </svg>
-            </div>
-            <div>
-              <p class="text-sm text-[#015551]/70 dark:text-[#FDFBEE]/70">Email</p>
-              <p class="text-[#015551] dark:text-[#FDFBEE]">{{contactInfo.email}}</p>
-            </div>
+    <div class="contact-layout">
+      <section class="contact-details" aria-labelledby="contact-details-title">
+        <h2 id="contact-details-title">Contact details</h2>
+        <dl>
+          <div class="contact-method contact-email">
+            <dt>Email</dt>
+            <dd><a [href]="'mailto:' + contactInfo.email">{{ contactInfo.email }} <span aria-hidden="true">→</span></a></dd>
           </div>
-
-          <!-- Phone -->
-          <div class="flex items-center animate-fadeIn" style="animation-delay: 800ms">
-            <div class="w-12 h-12 bg-[#FE4F2D]/10 dark:bg-[#FE4F2D]/30 rounded-lg flex items-center justify-center mr-4 animate-scaleIn" style="animation-delay: 900ms">
-              <svg class="w-6 h-6 text-[#FE4F2D] dark:text-[#FE4F2D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-              </svg>
-            </div>
-            <div>
-              <p class="text-sm text-[#015551]/70 dark:text-[#FDFBEE]/70">Phone</p>
-              <p class="text-[#015551] dark:text-[#FDFBEE]">{{contactInfo.phone}}</p>
-            </div>
+          <div class="contact-method">
+            <dt>Phone</dt>
+            <dd><a [href]="'tel:' + contactInfo.phone">{{ contactInfo.phone }}</a></dd>
           </div>
-
-          <!-- Location -->
-          <div class="flex items-center animate-fadeIn" style="animation-delay: 1000ms">
-            <div class="w-12 h-12 bg-[#57B4BA]/10 dark:bg-[#57B4BA]/30 rounded-lg flex items-center justify-center mr-4 animate-scaleIn" style="animation-delay: 1100ms">
-              <svg class="w-6 h-6 text-[#57B4BA] dark:text-[#57B4BA]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-              </svg>
-            </div>
-            <div>
-              <p class="text-sm text-[#015551]/70 dark:text-[#FDFBEE]/70">Location</p>
-              <p class="text-[#015551] dark:text-[#FDFBEE]">{{contactInfo.location}}</p>
-            </div>
+          <div class="contact-method">
+            <dt>Location</dt>
+            <dd>{{ contactInfo.location }}</dd>
           </div>
-        </div>
+        </dl>
 
-        <!-- Social Media -->
-        <div class="mt-8 animate-fadeIn" style="animation-delay: 1200ms">
-          <h4 class="text-lg font-semibold text-[#015551] dark:text-[#FDFBEE] mb-4">Connect with me</h4>
-          <div class="flex space-x-4">
-            <a *ngFor="let social of contactInfo.socialMedia; let i = index"
-               [href]="social.url"
-               target="_blank"
-               class="w-10 h-10 bg-[#57B4BA]/10 dark:bg-[#57B4BA]/30 rounded-lg flex items-center justify-center text-[#57B4BA] dark:text-[#57B4BA] hover:bg-[#57B4BA]/20 dark:hover:bg-[#57B4BA]/40 transition-colors duration-300 animate-scaleIn"
-               [style.animation-delay]="(1300 + i * 100) + 'ms'"
-               [innerHTML]="social.icon">
+        <h3>Elsewhere online</h3>
+        <ul class="contact-socials">
+          <li *ngFor="let social of contactInfo.socialMedia">
+            <a [href]="social.url" target="_blank" rel="noopener noreferrer">
+              <span class="contact-social-icon" aria-hidden="true" [innerHTML]="social.icon"></span>
+              {{ social.name }}
+              <span class="sr-only"> (opens in a new tab)</span>
             </a>
-          </div>
-        </div>
-      </div>
+          </li>
+        </ul>
+      </section>
 
-      <!-- Contact Form -->
-      <div class="bg-white/70 dark:bg-[#015551]/80 rounded-lg shadow-lg p-8 backdrop-blur-sm border border-[#57B4BA]/10 animate-fadeIn" style="animation-delay: 1500ms">
-        <h3 class="text-2xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-6">Send a Message</h3>
-        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-6 animate-fadeIn" style="animation-delay: 1600ms">
-          <!-- Name -->
-          <div>
-            <label for="name" class="block text-sm font-medium text-[#015551]/80 dark:text-[#FDFBEE]/80 mb-2">Name</label>
-            <input type="text" 
-                   id="name" 
-                   formControlName="name"
-                   class="w-full px-4 py-2 border border-[#57B4BA]/20 rounded-lg focus:ring-2 focus:ring-[#57B4BA] focus:border-transparent dark:bg-[#01423F] dark:border-[#57B4BA]/30 dark:text-[#FDFBEE]"
-                   placeholder="Your name">
-          </div>
-
-          <!-- Subject -->
-          <div>
-            <label for="subject" class="block text-sm font-medium text-[#015551]/80 dark:text-[#FDFBEE]/80 mb-2">Subject</label>
-            <input type="text" 
-                   id="subject" 
-                   formControlName="subject"
-                   class="w-full px-4 py-2 border border-[#57B4BA]/20 rounded-lg focus:ring-2 focus:ring-[#57B4BA] focus:border-transparent dark:bg-[#01423F] dark:border-[#57B4BA]/30 dark:text-[#FDFBEE]"
-                   placeholder="Message subject">
+      <section class="clean-card contact-compose" aria-labelledby="contact-compose-title">
+        <h2 id="contact-compose-title">Write me a note</h2>
+        <p id="contact-compose-help">This prepares a draft in Gmail. You can review it there before sending.</p>
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" aria-describedby="contact-compose-help">
+          <div class="contact-field">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" type="text" formControlName="name" autocomplete="name"
+                   placeholder="Your name" required
+                   [attr.aria-invalid]="fieldInvalid('name') ? 'true' : null"
+                   [attr.aria-describedby]="fieldInvalid('name') ? 'contact-name-error' : null">
+            <p *ngIf="fieldInvalid('name')" id="contact-name-error" class="contact-error">Enter at least 2 characters.</p>
           </div>
 
-          <!-- Message -->
-          <div>
-            <label for="message" class="block text-sm font-medium text-[#015551]/80 dark:text-[#FDFBEE]/80 mb-2">Message</label>
-            <textarea id="message" 
-                      formControlName="message"
-                      rows="4"
-                      class="w-full px-4 py-2 border border-[#57B4BA]/20 rounded-lg focus:ring-2 focus:ring-[#57B4BA] focus:border-transparent dark:bg-[#01423F] dark:border-[#57B4BA]/30 dark:text-[#FDFBEE]"
-                      placeholder="Your message here..."></textarea>
+          <div class="contact-field">
+            <label for="contact-subject">Subject</label>
+            <input id="contact-subject" type="text" formControlName="subject" placeholder="What’s it about?" required
+                   [attr.aria-invalid]="fieldInvalid('subject') ? 'true' : null"
+                   [attr.aria-describedby]="fieldInvalid('subject') ? 'contact-subject-error' : null">
+            <p *ngIf="fieldInvalid('subject')" id="contact-subject-error" class="contact-error">Enter at least 3 characters.</p>
           </div>
 
-          <!-- Submit Button -->
-          <button type="submit"
-                  [disabled]="!contactForm.valid || isSubmitting"
-                  class="w-full bg-gradient-to-r from-[#FE4F2D] to-[#FE4F2D]/80 text-[#FDFBEE] py-3 px-6 rounded-lg
-                         transform transition duration-300 hover:scale-105 hover:shadow-lg
-                         disabled:opacity-50 disabled:cursor-not-allowed">
-            <span *ngIf="!isSubmitting">Send Message</span>
-            <span *ngIf="isSubmitting" class="flex items-center justify-center">
-              <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
-              Sending...
-            </span>
+          <div class="contact-field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" formControlName="message" rows="5" placeholder="A little about what you have in mind…" required
+                      [attr.aria-invalid]="fieldInvalid('message') ? 'true' : null"
+                      [attr.aria-describedby]="fieldInvalid('message') ? 'contact-message-error' : null"></textarea>
+            <p *ngIf="fieldInvalid('message')" id="contact-message-error" class="contact-error">Enter at least 10 characters.</p>
+          </div>
+
+          <button type="submit" class="portfolio-button contact-submit" [disabled]="isSubmitting">
+            <span>Open Gmail draft</span><span aria-hidden="true">→</span>
           </button>
 
-          <!-- Success Message -->
-          <div *ngIf="submitSuccess" 
-               class="p-4 bg-green-100 text-green-700 rounded-lg mt-4 animate-fade-in">
-            Message sent successfully! Opening Gmail...
-          </div>
-
-          <!-- Error Message -->
-          <div *ngIf="submitError" 
-               class="p-4 bg-red-100 text-red-700 rounded-lg mt-4 animate-fade-in">
-            There was an error sending your message. Please try again.
-          </div>
+          <div *ngIf="submitSuccess" class="contact-status" role="status">Review and send your draft in Gmail.</div>
+          <div *ngIf="submitError" class="contact-error" role="alert">The Gmail tab couldn’t open. Allow pop-ups and try again, or use the email link.</div>
         </form>
-      </div>
+      </section>
     </div>
   </div>
-</section>
-  
-  
+</main>

@@ -1,27 +1,27 @@
-<section class="py-20 page-canvas">
-  <div class="container mx-auto px-6">
-    <!-- Header with Download Button -->
-    <div class="mb-10 flex flex-col items-center gap-5 sm:mb-14 sm:flex-row sm:justify-between">
-      <div class="text-center flex-1">
-        <h2 class="text-4xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-4">Resume</h2>
-        <div class="w-24 h-1 bg-gradient-to-r from-[#57B4BA] to-[#FE4F2D] mx-auto"></div>
+<section class="pb-14 sm:pb-20 page-canvas portfolio-inner" aria-labelledby="resume-page-title">
+  <div class="portfolio-shell resume-layout">
+    <header class="page-intro resume-intro">
+      <div>
+        <p class="page-kicker">Career profile</p>
+        <h1 id="resume-page-title">Résumé</h1>
+        <p>Work experience, education, and technical skills, with a one-page PDF for download.</p>
       </div>
       <button type="button" (click)="downloadPDF()"
-              class="bg-[#FE4F2D] hover:bg-[#FE4F2D]/90 text-[#FDFBEE] font-bold py-2 px-4 rounded-lg flex items-center transition duration-300 shadow-md">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              class="portfolio-button shrink-0">
+        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
         </svg>
         Download PDF
       </button>
-    </div>
+    </header>
 
     <!-- Resume Content -->
-    <div id="resume-content" class="bg-[#FDFBEE]/70 dark:bg-[#01423F] rounded-lg shadow-xl p-8 backdrop-blur-sm border border-[#57B4BA]/20">
+    <div id="resume-content" class="clean-card resume-sheet">
       <!-- Personal Information Header -->
-      <div class="text-center mb-12 pb-8 border-b border-[#57B4BA]/20">
-        <h1 class="text-4xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-2">{{profile.name}}</h1>
-        <h2 class="text-xl text-[#57B4BA] dark:text-[#57B4BA] mb-4">{{profile.title}}</h2>
-        <div class="flex flex-wrap justify-center gap-4 text-[#015551]/70 dark:text-[#FDFBEE]/70">
+      <div class="resume-summary">
+        <h2 class="resume-name">{{profile.name}}</h2>
+        <p class="resume-role mb-4">{{profile.title}}</p>
+        <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--pf-muted)]">
           <div class="flex items-center">
             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
@@ -64,9 +64,9 @@
             </h3>
             <div class="space-y-6">
               <div *ngFor="let edu of education" 
-                   class="bg-white/70 dark:bg-[#015551]/80 rounded-lg p-6 shadow-md backdrop-blur-sm border border-[#57B4BA]/10">
+                   class="resume-entry">
                 <h4 class="text-xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-2">{{edu.degree}}</h4>
-                <p class="text-[#57B4BA] dark:text-[#57B4BA] mb-2">{{edu.school}}</p>
+                <p class="text-[var(--pf-accent)] mb-2">{{edu.school}}</p>
                 <p class="text-[#015551]/70 dark:text-[#FDFBEE]/70 mb-2">{{edu.year}}</p>
                 <p class="text-[#015551]/70 dark:text-[#FDFBEE]/70">{{edu.description}}</p>
               </div>
@@ -81,7 +81,7 @@
               </svg>
               Achievements
             </h3>
-            <div class="bg-white/70 dark:bg-[#015551]/80 rounded-lg p-6 shadow-md backdrop-blur-sm border border-[#57B4BA]/10">
+            <div class="resume-entry">
               <ul class="space-y-3">
                 <li *ngFor="let achievement of achievements" 
                     class="flex items-start text-[#015551]/70 dark:text-[#FDFBEE]/70">
@@ -104,9 +104,9 @@
             </h3>
             <div class="space-y-6">
               <div *ngFor="let exp of experience" 
-                   class="bg-white/70 dark:bg-[#015551]/80 rounded-lg p-6 shadow-md backdrop-blur-sm border border-[#57B4BA]/10">
+                   class="resume-entry">
                 <h4 class="text-xl font-bold text-[#015551] dark:text-[#FDFBEE] mb-2">{{exp.position}}</h4>
-                <p class="text-[#57B4BA] dark:text-[#57B4BA] mb-2">{{exp.company}}</p>
+                <p class="text-[var(--pf-accent)] mb-2">{{exp.company}}</p>
                 <p class="text-[#015551]/70 dark:text-[#FDFBEE]/70 mb-4">{{exp.period}}</p>
                 <ul class="list-disc list-inside space-y-2">
                   <li *ngFor="let responsibility of exp.responsibilities" 
@@ -168,7 +168,7 @@
             </div>
 
             <!-- Soft Skills -->
-            <div class="bg-white/70 dark:bg-[#015551]/80 rounded-lg p-6 shadow-md backdrop-blur-sm border border-[#57B4BA]/10">
+            <div class="resume-entry">
               <h4 class="text-lg font-semibold text-[#015551] dark:text-[#FDFBEE] mb-4">Soft Skills</h4>
               <div class="flex flex-wrap gap-2">
                 <span *ngFor="let skill of skills.soft"

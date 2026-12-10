@@ -29,11 +29,11 @@
           <div class="lg:col-span-2 bg-white/60 dark:bg-[#015551]/70 rounded-2xl border border-[#57B4BA]/10 shadow-md backdrop-blur-sm p-8 animate-fadeIn"
                style="animation-delay: 600ms">
             <div class="flex flex-wrap justify-center lg:justify-start gap-3">
-              <span class="px-4 py-2 rounded-full bg-[#57B4BA]/15 dark:bg-[#57B4BA]/25 text-[#015551] dark:text-[#FDFBEE] text-sm font-medium">Banking Systems</span>
-              <span class="px-4 py-2 rounded-full bg-[#57B4BA]/15 dark:bg-[#57B4BA]/25 text-[#015551] dark:text-[#FDFBEE] text-sm font-medium">Web Development</span>
-              <span class="px-4 py-2 rounded-full bg-[#57B4BA]/15 dark:bg-[#57B4BA]/25 text-[#015551] dark:text-[#FDFBEE] text-sm font-medium">Databases &amp; Troubleshooting</span>
-              <span class="px-4 py-2 rounded-full bg-[#57B4BA]/15 dark:bg-[#57B4BA]/25 text-[#015551] dark:text-[#FDFBEE] text-sm font-medium">Reporting &amp; Internal Tools</span>
-              <span class="px-4 py-2 rounded-full bg-[#57B4BA]/15 dark:bg-[#57B4BA]/25 text-[#015551] dark:text-[#FDFBEE] text-sm font-medium">Application Support</span>
+              <span class="px-4 py-2 rounded-full bg-[#57B4BA]/[.15] dark:bg-[#57B4BA]/25 text-[#015551] dark:text-[#FDFBEE] text-sm font-medium">Banking Systems</span>
+              <span class="px-4 py-2 rounded-full bg-[#57B4BA]/[.15] dark:bg-[#57B4BA]/25 text-[#015551] dark:text-[#FDFBEE] text-sm font-medium">Web Development</span>
+              <span class="px-4 py-2 rounded-full bg-[#57B4BA]/[.15] dark:bg-[#57B4BA]/25 text-[#015551] dark:text-[#FDFBEE] text-sm font-medium">Databases &amp; Troubleshooting</span>
+              <span class="px-4 py-2 rounded-full bg-[#57B4BA]/[.15] dark:bg-[#57B4BA]/25 text-[#015551] dark:text-[#FDFBEE] text-sm font-medium">Reporting &amp; Internal Tools</span>
+              <span class="px-4 py-2 rounded-full bg-[#57B4BA]/[.15] dark:bg-[#57B4BA]/25 text-[#015551] dark:text-[#FDFBEE] text-sm font-medium">Application Support</span>
             </div>
           </div>
 
@@ -111,7 +111,7 @@
           </div>
         </div>
 
-        <div class="md:col-span-2 bg-gradient-to-r from-[#57B4BA]/20 to-[#FE4F2D]/15 dark:from-[#57B4BA]/25 dark:to-[#FE4F2D]/20 p-8 rounded-2xl shadow-md backdrop-blur-sm border border-[#57B4BA]/10 animate-fadeIn"
+        <div class="md:col-span-2 bg-gradient-to-r from-[#57B4BA]/20 to-[#FE4F2D]/[.15] dark:from-[#57B4BA]/25 dark:to-[#FE4F2D]/20 p-8 rounded-2xl shadow-md backdrop-blur-sm border border-[#57B4BA]/10 animate-fadeIn"
              style="animation-delay: 1600ms">
           <h4 class="text-xl font-semibold text-[#015551] dark:text-[#FDFBEE] mb-6 text-center">Soft Skills</h4>
           <div class="flex flex-wrap justify-center gap-3">
@@ -126,7 +126,7 @@
     <div class="mb-20">
       <h3 class="text-3xl font-bold text-center text-[#015551] dark:text-[#FDFBEE] mb-8">IT &amp; Support</h3>
       <ul class="flex flex-wrap justify-center gap-3 text-[#015551] dark:text-[#FDFBEE]">
-        <li *ngFor="let skill of skills.support" class="px-4 py-2 rounded-full bg-[#57B4BA]/15">{{skill}}</li>
+        <li *ngFor="let skill of skills.support" class="px-4 py-2 rounded-full bg-[#57B4BA]/[.15]">{{skill}}</li>
       </ul>
     </div>
 
@@ -159,73 +159,52 @@
       </div>
     </div>
 
-    <!-- Certificates & Awards Section -->
-    <div class="mt-16 animate-fadeIn" style="animation-delay: 3000ms">
-      <h3 class="text-3xl font-bold text-center text-[#015551] dark:text-[#FDFBEE] mb-8">Certificates & Awards</h3>
-      <div class="bg-white/70 dark:bg-[#015551]/80 rounded-2xl border border-[#57B4BA]/10 shadow-md backdrop-blur-sm p-8">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="text-center md:text-left">
-            <p class="text-[#015551]/80 dark:text-[#FDFBEE]/80">
-              View my certificates and awards in an interactive gallery.
-            </p>
-          </div>
-          <button (click)="openCertificateModal()"
-                  class="bg-gradient-to-r from-[#57B4BA] to-[#FE4F2D] text-white px-8 py-4 rounded-xl font-semibold shadow-lg hover:shadow-xl transform transition-all duration-300 hover:scale-105 hover:-translate-y-1">
-            <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-            </svg>
-            View My Certificates
-          </button>
-        </div>
+    <section id="certificates-awards" class="mt-16 scroll-mt-24" aria-labelledby="credentials-heading">
+      <div class="mb-6">
+        <h3 id="credentials-heading" class="text-2xl sm:text-3xl font-bold text-[#015551] dark:text-[#FDFBEE]">
+          Certificates &amp; Awards
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#015551]/80 dark:text-[#FDFBEE]/80">
+          Selected recognition from my degree, capstone, and student activities.
+        </p>
       </div>
-    </div>
-    <!-- End Certificates & Awards Section -->
-  </div>
 
-  <!-- Certificate Modal -->
-  <div *ngIf="showCertificateModal" 
-       class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
-       (click)="closeCertificateModal()">
-    <div class="bg-white dark:bg-[#015551] rounded-lg shadow-2xl max-w-6xl w-full max-h-[90vh] overflow-hidden"
-         (click)="$event.stopPropagation()">
-      <!-- Modal Header -->
-      <div class="flex justify-between items-center p-6 border-b border-[#57B4BA]/20">
-        <h3 class="text-2xl font-bold text-[#015551] dark:text-[#FDFBEE]">My Certificates & Awards</h3>
-        <button (click)="closeCertificateModal()" 
-                class="text-[#015551] dark:text-[#FDFBEE] hover:text-[#FE4F2D] transition-colors duration-300">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-      
-      <!-- Modal Content -->
-      <div class="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">
-        <div class="transform transition-transform duration-300">
-          <div style="position: relative; width: 100%; height: 0; padding-top: 70.7071%; padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-bottom: 1em; overflow: hidden; border-radius: 8px; will-change: transform;">
-            <iframe loading="lazy" 
-                    style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;" 
-                    src="https://www.canva.com/design/DAGKcFBZ7pE/oEY8gpNarTYkki9xPFjESA/view?embed" 
-                    allowfullscreen="allowfullscreen" 
-                    allow="fullscreen">
-            </iframe>
-          </div>
-          <div class="text-center">
-            <a href="https://www.canva.com/design/DAGKcFBZ7pE/oEY8gpNarTYkki9xPFjESA/view?utm_content=DAGKcFBZ7pE&utm_campaign=designshare&utm_medium=embeds&utm_source=link" 
-               target="_blank" 
-               rel="noopener" 
-               class="text-[#57B4BA] underline hover:text-[#FE4F2D] transition-colors duration-300 inline-flex items-center">
-              <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-              </svg>
-              View Full Design
-            </a>
-            <p class="text-[#015551]/70 dark:text-[#FDFBEE]/70 mt-2">Design by Jamille Añonuevo</p>
-          </div>
-        </div>
-      </div>
-    </div>
+      <article class="rounded-2xl border border-[#015551]/[.15] dark:border-[#57B4BA]/40 bg-white dark:bg-[#063e3b] p-5 sm:p-7">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#015551] dark:text-[#a6e2de]">
+          Featured award
+        </p>
+        <h4 class="mt-2 text-xl sm:text-2xl font-bold text-[#015551] dark:text-[#FDFBEE]">
+          Best in Capstone Project
+        </h4>
+        <p class="mt-2 text-sm sm:text-base leading-relaxed text-[#015551]/[.85] dark:text-[#FDFBEE]/[.85]">
+          Real-Time Jeepney Locator &amp; Passenger Monitoring System
+        </p>
+        <a routerLink="/portfolio"
+           class="mt-4 inline-flex min-h-[44px] items-center rounded-lg px-1 font-semibold text-[#015551] dark:text-[#a6e2de] underline underline-offset-4 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+          See portfolio projects <span class="ml-2" aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Other recognition">
+        <li class="rounded-xl border border-[#015551]/[.15] dark:border-[#57B4BA]/30 bg-white/60 dark:bg-[#063e3b]/70 p-4">
+          <p class="text-xs font-semibold text-[#015551]/80 dark:text-[#FDFBEE]/80">Academic honor</p>
+          <h4 class="mt-1 font-bold text-[#015551] dark:text-[#FDFBEE]">Cum Laude</h4>
+        </li>
+        <li class="rounded-xl border border-[#015551]/[.15] dark:border-[#57B4BA]/30 bg-white/60 dark:bg-[#063e3b]/70 p-4">
+          <p class="text-xs font-semibold text-[#015551]/80 dark:text-[#FDFBEE]/80">Service recognition</p>
+          <h4 class="mt-1 font-bold text-[#015551] dark:text-[#FDFBEE]">Service Awardee</h4>
+        </li>
+        <li class="rounded-xl border border-[#015551]/[.15] dark:border-[#57B4BA]/30 bg-white/60 dark:bg-[#063e3b]/70 p-4">
+          <p class="text-xs font-semibold text-[#015551]/80 dark:text-[#FDFBEE]/80">Certificate of participation</p>
+          <h4 class="mt-1 font-bold text-[#015551] dark:text-[#FDFBEE]">School-Based Leadership Training &amp; Workshop</h4>
+        </li>
+      </ul>
+
+      <a href="https://www.canva.com/design/DAGKcFBZ7pE/oEY8gpNarTYkki9xPFjESA/view?utm_content=DAGKcFBZ7pE&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+         target="_blank" rel="noopener noreferrer"
+         class="mt-5 inline-flex min-h-[44px] items-center rounded-lg px-1 text-sm font-semibold text-[#015551] dark:text-[#a6e2de] underline underline-offset-4 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+        View certificate scans on Canva <span class="ml-2" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </section>
   </div>
 </section>
-  
-  
